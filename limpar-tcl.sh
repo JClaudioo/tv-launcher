@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Limpeza da TV TCL (Google TV): desativa propaganda, apps da TCL sem uso, espelhamento e apps que não são usados.
+# Limpeza da TV TCL (Google TV) para a Barbearia: desativa propaganda, apps da TCL sem uso,
+# espelhamento e TODOS os streamings — deixa só o YouTube (e o Remote Play, que é instalado à parte).
 # Nada é apagado: tudo volta com ./restaurar-tcl.sh
 # Uso: ANDROID_SERIAL=IP_DA_TCL:5555 ./limpar-tcl.sh
 set -u
@@ -39,6 +40,14 @@ PACOTES=(
   com.google.android.play.games
   com.google.android.marvin.talkback
   com.google.android.feedback
+  # Streamings e apps de mídia — barbearia usa só o YouTube
+  com.netflix.ninja
+  com.netflix.tokenmanager
+  com.disney.disneyplus
+  com.globo.globotv
+  com.wbd.stream
+  com.google.android.youtube.tvmusic
+  com.google.android.katniss
 )
 
 ok=0; falhou=()

@@ -46,11 +46,8 @@ public class MainActivity extends Activity {
     /** Apps que vêm primeiro, nesta ordem. Os outros instalados entram depois, em ordem alfabética. */
     static final String[] ORDER = {
             "com.google.android.youtube.tv",
-            "com.netflix.ninja",
-            "com.disney.disneyplus",
-            "com.wbd.stream",
-            "com.globo.globotv",
-            "com.google.android.youtube.tvmusic",
+            "com.playstation.remoteplay",      // PS Remote Play oficial (se houver na Play Store)
+            "io.github.yazanj082.momiji",      // Remote Play (Momiji), caso instale por sideload
     };
 
     /** Apps de fábrica da TCL e do chip da TV: nunca aparecem na fileira (Protetor, Quick Panel, TCL Channel, TCL Home, TV...). */
