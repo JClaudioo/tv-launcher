@@ -130,16 +130,18 @@ public class MainActivity extends Activity {
         bl.rightMargin = Ui.px(88);
         bl.bottomMargin = Ui.px(60);
         root.addView(buildApps(), bl);
+
+        FrameLayout.LayoutParams br = new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.BOTTOM | Gravity.END);
+        br.rightMargin = Ui.px(112);
+        br.bottomMargin = Ui.px(56);
+        root.addView(buildClock(), br);
         return root;
     }
 
-    // ---------- topo: menu Sistema, hora e data ----------
+    // ---------- topo-esquerda: menu Sistema ----------
 
     private View buildTop() {
-        LinearLayout col = new LinearLayout(this);
-        col.setOrientation(LinearLayout.VERTICAL);
-        col.setClipChildren(false);
-
         LinearLayout menu = new LinearLayout(this);
         menu.setOrientation(LinearLayout.HORIZONTAL);
         menu.setClipChildren(false);
@@ -160,34 +162,41 @@ public class MainActivity extends Activity {
             menu.addView(p, lp);
             pills.add(p);
         }
-        col.addView(menu);
+        return menu;
+    }
 
-        LinearLayout row = new LinearLayout(this);
-        row.setOrientation(LinearLayout.HORIZONTAL);
-        row.setGravity(Gravity.CENTER_VERTICAL);
-        LinearLayout.LayoutParams rlp = wrap();
-        rlp.topMargin = Ui.px(44);
-        col.addView(row, rlp);
+    // ---------- base-direita: hora e data ----------
+
+    private View buildClock() {
+        LinearLayout col = new LinearLayout(this);
+        col.setOrientation(LinearLayout.VERTICAL);
+        col.setGravity(Gravity.END);
+        col.setClipChildren(false);
 
         View divider = new View(this);
         GradientDrawable dg = new GradientDrawable();
         dg.setColor(Ui.ACCENT);
-        dg.setCornerRadius(Ui.pxf(2));
+        dg.setCornerRadius(Ui.pxf(3));
         divider.setBackground(dg);
-        LinearLayout.LayoutParams divlp = new LinearLayout.LayoutParams(Ui.px(3), Ui.px(104));
-        divlp.rightMargin = Ui.px(28);
-        row.addView(divider, divlp);
+        LinearLayout.LayoutParams divlp = new LinearLayout.LayoutParams(Ui.px(240), Ui.px(5));
+        divlp.bottomMargin = Ui.px(12);
+        divlp.gravity = Gravity.END;
+        col.addView(divider, divlp);
 
         clock = Ui.text(this, 132, 200, Ui.WHITE);
         clock.setLetterSpacing(-0.02f);
+        clock.setGravity(Gravity.END);
         clock.setShadowLayer(Ui.pxf(24), 0, Ui.pxf(4), 0x73000000);
-        row.addView(clock);
+        LinearLayout.LayoutParams clp = wrap();
+        clp.gravity = Gravity.END;
+        col.addView(clock, clp);
 
         date = Ui.text(this, 34, 300, Ui.WHITE);
+        date.setGravity(Gravity.END);
         date.setShadowLayer(Ui.pxf(12), 0, Ui.pxf(2), 0x80000000);
-        date.setPadding(Ui.px(31), 0, 0, 0);
         LinearLayout.LayoutParams dlp = wrap();
-        dlp.topMargin = Ui.px(10);
+        dlp.gravity = Gravity.END;
+        dlp.topMargin = Ui.px(4);
         col.addView(date, dlp);
         return col;
     }
